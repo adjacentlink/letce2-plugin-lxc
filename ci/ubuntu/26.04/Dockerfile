@@ -1,4 +1,4 @@
-FROM ubuntu:22.04
+FROM ubuntu:26.04
 
 RUN mkdir -p /opt/built
 
@@ -10,7 +10,7 @@ RUN apt-get -y upgrade --no-install-recommends
 # Copy and install packages from the latest upsteam dependencies
 WORKDIR /opt
 RUN mkdir -p dependencies
-COPY --from=gcr.io/automated-builds-303920/ubuntu22.04.letce2 /opt/built/* dependencies/
+COPY --from=gcr.io/automated-builds-303920/ubuntu26.04.letce2 /opt/built/* dependencies/
 RUN dpkg -i dependencies/*; apt-get -y -f install
 
 # Build tools
